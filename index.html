@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Multiversal - Rick & Morty</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans min-h-screen p-4 md:p-8">
+    <div class="max-w-6xl mx-auto space-y-8">
+        
+        <header class="text-center py-6 border-b border-slate-800">
+            <h1 class="text-4xl font-extrabold text-emerald-400 tracking-tight">Dashboard de Búsqueda</h1>
+            <p class="text-slate-400 mt-2 text-sm">Filtros dinámicos en tiempo real del lado del cliente.</p>
+        </header>
+
+        <!-- Aquí se colocarán los controles en las siguientes fases -->
+        <div id="contenedor-controles"></div>
+
+        <!-- Contenedor de Tarjetas (Grid) -->
+        <div id="grid-personajes" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <!-- Las tarjetas dinámicas se inyectarán aquí -->
+        </div>
+
+    </div>
+
+   
+    <script src="app.js"></script>
+</body>
+</html>
+
