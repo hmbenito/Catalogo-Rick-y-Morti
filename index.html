@@ -14,6 +14,75 @@
             <p class="text-slate-400 mt-2 text-sm">Filtros dinámicos en tiempo real del lado del cliente.</p>
         </header>
 
+    <!---    
+    Fase 2: Tickets Estructurados (Instrucciones Analíticas)
+A partir de aquí, el trabajo es individual o en parejas. Leé atentamente lo que el cliente requiere hacer. Si no recordás la sintaxis exacta, consultá la Guía Teórica.
+Encargo #1: Buscador en Vivo en Memoria
+Cliente: Red de Viajeros Interdimensionales
+Contexto: Permitir al usuario filtrar la lista en tiempo real a medida que tipea en un cuadro de texto, buscando coincidencias parciales de texto en memoria sin realizar peticiones de red adicionales a la API.
+Requerimientos de Interfaz (HTML):
+Colocá un campo de texto de tipo búsqueda arriba del contenedor de la cuadrícula (en el div de controles o directamente arriba del grid).
+Requerimientos Lógicos (JavaScript):
+1.	Declará una variable de estado global para controlar el texto de búsqueda: let textoBusqueda = "";.
+2.	Creá la función centralizadora aplicarFiltrosYRender(). Dentro de ella:
+○	Generá una copia del array de la fuente de la verdad usando el operador de propagación (spread operator): let resultado = [...todosLosPersonajes];.
+○	Filtrá la copia utilizando el método filter(). Evaluá si el nombre de cada personaje contiene la secuencia de texto guardada en textoBusqueda (asegurate de aplicar toLowerCase() en ambos lados para evitar conflictos de mayúsculas/minúsculas).
+○	Llamá a tu función render() enviándole el array filtrado como parámetro.
+3.	Asociá un evento de tipo input al buscador. En su función de callback, capturá el valor actual de la caja de texto (e.target.value.trim()), asignalo a tu variable de estado textoBusqueda e invocá a aplicarFiltrosYRender().
+4.	Modificá la fase final de tu función init() para que invoque a aplicarFiltrosYRender() en lugar de llamar a render() directamente.
+ 
+    -->
+    <div id ="buscador-personajes" class="mt-8 text-center text-slate-400 text-sm">
+        <input type="text" id="buscador" placeholder="Buscar personaje..." class="w-full max-w-md px-4 py-2 rounded-lg bg-slate-800 text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-400">
+
+        <div id="cuadricula" class="grid grid-cols-4">
+
+            <!---agregar los personajes filtrados en este espacio  -->
+
+        </div>
+
+    </div>  
+
+
+<!--Encargo #2: Filtro de Estado Vital y Ordenamiento Combinado
+Cliente: Comando de Control de la Ciudadela
+Contexto: Añadir controles de selección (select) para filtrar personajes por su estado vital (Vivo, Muerto, Desconocido) y ordenarlos alfabéticamente. La lógica de ambos controles debe interactuar de forma cruzada con el buscador del Encargo #1 sin solaparse.
+Requerimientos de Interfaz (HTML):
+Agrupá el buscador y los controles selectores en un contenedor flexible arriba de tu grid:
+
+-->
+
+
+    <div id ="buscador2-personajes" >
+    
+       <div id="contenedor-controles" class="flex flex-col md:flex-row gap-4 mb-8 bg-slate-800 p-4 rounded-xl border border-slate-700">   
+
+        <!-- "grid grid-cols-4 md:flex-row gap-4 mb-8 bg-slate-800 p-4 rounded-xl border border-slate-700 w-full"-->
+            <input id="buscador2" type="text" placeholder="Buscar por nombre..." class="flex-1 px-4 py-2 rounded-lg bg-slate-900 border border-slate-700 focus:outline-none focus:border-emerald-400 text-slate-100">
+            
+            <select id="filtro-estado" title="Filtrar por estado" class="px-4 py-2 rounded-lg bg-slate-900 border border-slate-700 focus:outline-none focus:border-emerald-400 text-slate-100">
+                <option value="all">Todos los estados</option>
+                <option value="Alive">Vivo</option>
+                <option value="Dead">Muerto</option>
+                <option value="unknown">Desconocido</option>
+            </select>
+
+            <select id="filtro-orden" title="Ordenar por nombre" class="px-4 py-2 rounded-lg bg-slate-900 border border-slate-700 focus:outline-none focus:border-emerald-400 text-slate-100">
+                <option value="az">Nombre (A - Z)</option>
+                <option value="za">Nombre (Z - A)</option>
+            </select>
+        </div>
+    </div>
+
+    
+    <div id="cuadricula2" class="grid grid-cols-4 md:flex-row gap-4 mb-8 bg-slate-800 p-4 rounded-xl border border-slate-700">
+
+            <!---agregar los personajes filtrados en este espacio para ENCARGO#2 -->
+
+    </div>
+
+
+
         <!-- Aquí se colocarán los controles en las siguientes fases -->
         <div id="contenedor-controles"></div>
 
@@ -24,8 +93,9 @@
 
     </div>
 
-   
+
     <script src="app.js"></script>
 </body>
 </html>
+
 
